@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.0.0 (unreleased)
+
+### Added
+- `WbizTool`, the client for API v2 (`https://wbiztool.com/api/v2`): a Bearer key (`wbz_live_…` / `wbz_test_…`, or
+  `WBIZTOOL_API_KEY`), one method per operation (messages, batches, numbers, reminders, media, number checks,
+  webhooks, opt-outs, conversations), TypeScript declarations for every object and method (`types/`).
+- Every POST carries an `Idempotency-Key` (yours via `idempotencyKey`, or a new one per call) kept across the client's
+  own retries, so a retried send never sends twice.
+- 429 and 5xx answers and network errors are retried (`maxRetries`, default 2), waiting `Retry-After` when sent;
+  `lastRateLimit` holds the last `RateLimit-*` headers.
+- Typed errors (`BadRequestError`, `AuthenticationError`, `PaymentRequiredError`, `PermissionDeniedError`,
+  `NotFoundError`, `ConflictError`, `RateLimitError`, `ServerError`, `APIConnectionError`) with `code`, `field`, `docs`
+  and `requestId`.
+- `client.paginate(client.listX, filters)` (an async iterator over every page); `webhooks.verify()` for deliveries.
+
+### Changed
+- Node 18 or later (v2 uses the built-in fetch).
+
+### Unchanged
+- `WbizToolClient` (API v1) and `WbizToolError` work as in 0.2.0.
+
 ## 0.2.0 (2026-10-18)
 
 ### Fixed

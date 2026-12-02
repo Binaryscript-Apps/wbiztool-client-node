@@ -1,10 +1,11 @@
 {
   "name": "wbiztool-client",
-  "version": "0.2.0",
-  "description": "Node.js client for WbizTool WhatsApp API",
+  "version": "1.0.0",
+  "description": "Node.js client for the WbizTool WhatsApp API (v2, typed; v1 kept)",
   "main": "src/index.js",
   "scripts": {
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "generate": "node scripts/generate-v2.mjs"
   },
   "keywords": [
     "whatsapp",
@@ -28,7 +29,12 @@
   "homepage": "https://wbiztool.com",
   "files": [
     "src",
+    "types",
     "README.md",
     "CHANGELOG.md"
-  ]
+  ],
+  "types": "types/index.d.ts",
+  "engines": {
+    "node": ">=18"
+  }
 }

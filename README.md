@@ -8,6 +8,35 @@ A Node.js client library for the [WbizTool WhatsApp API](https://wbiztool.com).
 npm install wbiztool-client
 ```
 
+## API v2 (recommended)
+
+Node 18 or later. Typed (TypeScript declarations included).
+
+```js
+const { WbizTool, APIError } = require('wbiztool-client');
+
+const client = new WbizTool(); // reads WBIZTOOL_API_KEY (WbizTool → API keys → Create a v2 key)
+
+const message = await client.sendMessage({ to: { phone: '+919876543210' }, text: 'Your order #1042 has shipped' });
+console.log(message.id, message.status);
+
+for await (const failed of client.paginate(client.listMessages, { status: 'failed' })) {
+  console.log(failed.id, failed.error);
+}
+
+try {
+  await client.sendMessage({ to: { phone: '123' }, text: 'hi' });
+} catch (error) {
+  if (error instanceof APIError) console.log(error.code, error.field, error.requestId); // invalid_phone to.phone req_…
+}
+```
+
+Every method takes its path ids, then one object with the body fields, filters and `idempotencyKey`. Sends are
+idempotent (an `Idempotency-Key` on every POST, kept across retries), rate limits and server errors are retried, and
+`webhooks.verify(rawBody, headers, secret)` checks webhook deliveries. Reference:
+[wbiztool.com/docs/api/v2/](https://wbiztool.com/docs/api/v2/). The rest of this page describes the v1 client
+(`WbizToolClient`), which keeps working.
+
 ## Usage
 
 ```javascript
