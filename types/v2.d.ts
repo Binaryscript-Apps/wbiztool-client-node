@@ -75,7 +75,7 @@ export interface Error {
   "error": { "code": ErrorCode; "message": string; "field": string | null; "docs": string; "request_id": string; "errors"?: Array<{ "field"?: string | null; "message"?: string }> };
 }
 
-export type ErrorCode = "account_disabled" | "already_connected" | "api_key_expired" | "api_key_revoked" | "api_v2_not_enabled" | "connect_in_progress" | "contact_not_found" | "conversation_archived" | "conversation_not_found" | "demo_account" | "extension_connects_in_browser" | "file_too_large" | "from_required" | "group_name_unknown" | "hidden_number" | "idempotency_in_progress" | "idempotency_key_reused" | "internal_error" | "invalid_api_key" | "invalid_cron" | "invalid_cursor" | "invalid_datetime" | "invalid_idempotency_key" | "invalid_json" | "invalid_media_url" | "invalid_phone" | "invalid_timezone" | "invalid_username" | "invalid_webhook_url" | "media_in_use" | "media_not_found" | "message_not_found" | "message_rejected" | "method_not_allowed" | "missing_api_key" | "missing_scope" | "no_credits" | "no_valid_numbers" | "not_cancellable" | "not_found" | "number_check_not_found" | "number_check_quota_reached" | "number_daily_cap_reached" | "number_limit_reached" | "number_not_allowed" | "number_not_connected" | "number_not_found" | "opt_out_not_found" | "plan_required" | "rate_limited" | "read_only_key" | "recipient_opted_out" | "reminder_not_found" | "request_too_large" | "storage_full" | "test_mode_unsupported" | "text_required" | "text_too_long" | "time_in_past" | "too_many_auth_failures" | "too_many_numbers" | "too_many_recipients" | "unibox_addon_required" | "unsupported_content_type" | "unsupported_file_type" | "upload_failed" | "username_needs_telegram" | "v1_key_on_v2" | "validation_failed" | "webhook_limit_reached" | "webhook_not_found";
+export type ErrorCode = "account_disabled" | "already_connected" | "api_key_expired" | "api_key_revoked" | "api_v2_not_enabled" | "connect_in_progress" | "contact_not_found" | "conversation_archived" | "conversation_not_found" | "demo_account" | "extension_connects_in_browser" | "extension_only" | "file_too_large" | "from_required" | "group_name_unknown" | "hidden_number" | "idempotency_in_progress" | "idempotency_key_reused" | "internal_error" | "invalid_api_key" | "invalid_cron" | "invalid_cursor" | "invalid_datetime" | "invalid_idempotency_key" | "invalid_json" | "invalid_media_url" | "invalid_phone" | "invalid_timezone" | "invalid_username" | "invalid_webhook_url" | "media_in_use" | "media_not_found" | "message_not_found" | "message_rejected" | "method_not_allowed" | "missing_api_key" | "missing_scope" | "no_credits" | "no_valid_numbers" | "not_cancellable" | "not_found" | "number_check_not_found" | "number_check_quota_reached" | "number_daily_cap_reached" | "number_limit_reached" | "number_not_allowed" | "number_not_connected" | "number_not_found" | "opt_out_not_found" | "plan_required" | "rate_limited" | "read_only_key" | "recipient_opted_out" | "reminder_not_found" | "request_too_large" | "storage_full" | "test_mode_unsupported" | "text_required" | "text_too_long" | "time_in_past" | "too_many_auth_failures" | "too_many_numbers" | "too_many_recipients" | "unibox_addon_required" | "unsupported_content_type" | "unsupported_file_type" | "upload_failed" | "username_needs_telegram" | "v1_key_on_v2" | "validation_failed" | "webhook_limit_reached" | "webhook_not_found";
 
 /** The workspace's number the chat belongs to; replies go out from it. */
 export interface InboxNumber {
@@ -375,12 +375,12 @@ export interface WebhookCreate {
 /** What an endpoint receives. */
 export interface WebhookEvent {
   "id": string;
-  "type": "message.sent" | "message.failed" | "message.cancelled" | "message.expired" | "ping";
+  "type": "message.sent" | "message.failed" | "message.cancelled" | "message.expired" | "inbox.message.received" | "number.connected" | "number.disconnected" | "ping";
   "created_at": string;
-  "data": { "message"?: Message; "webhook_id"?: number };
+  "data": { "message"?: Message | ConversationMessage; "webhook_id"?: number; "conversation"?: { "id": number; "name": string | null; "phone": string | null; "is_group": boolean; "number": InboxNumber }; "replayed"?: boolean; "number"?: Number };
 }
 
-export type WebhookEventType = "message.sent" | "message.failed" | "message.cancelled" | "message.expired";
+export type WebhookEventType = "message.sent" | "message.failed" | "message.cancelled" | "message.expired" | "inbox.message.received" | "number.connected" | "number.disconnected";
 
 export interface WebhookList {
   "data": Array<Webhook>;

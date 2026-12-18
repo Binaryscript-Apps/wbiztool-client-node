@@ -14,6 +14,8 @@
   `NotFoundError`, `ConflictError`, `RateLimitError`, `ServerError`, `APIConnectionError`) with `code`, `field`, `docs`
   and `requestId`.
 - `client.paginate(client.listX, filters)` (an async iterator over every page); `webhooks.verify()` for deliveries.
+- Webhook event types `inbox.message.received`, `number.connected` and `number.disconnected` (live on the server
+  2026-12-17): `WebhookEventType`, and the event's `data` with `conversation`, a `ConversationMessage` and `replayed`.
 
 ### Changed
 - Node 18 or later (v2 uses the built-in fetch).
