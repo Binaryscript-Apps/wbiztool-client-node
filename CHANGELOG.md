@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-18)
 
 ### Added
 - `WbizTool`, the client for API v2 (`https://wbiztool.com/api/v2`): a Bearer key (`wbz_live_…` / `wbz_test_…`, or
